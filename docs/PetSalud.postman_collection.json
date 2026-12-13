@@ -1,0 +1,4681 @@
+{
+  "item": [
+    {
+      "name": "Obtener token CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Token CSRF\",()=>pm.response.to.have.status(200))",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3d851e7-cf01-4e50-9583-61aa61086fa5",
+      "name": "200 · Registrar una mascota del propietario",
+      "request": {
+        "name": "Registrar una mascota del propietario",
+        "description": {
+          "content": "Envíe los datos en JSON. El propietario se conserva al actualizar.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/mascotas/propietario/1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Luna\",\n  \"especie\": \"Felina\",\n  \"raza\": \"Mestiza\",\n  \"fechaNacimiento\": \"2022-04-15\",\n  \"sexo\": \"Hembra\"\n}"
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "bd4cffa2-c272-4668-86e6-479582651a27",
+          "name": "Mascota con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\",\n  \"propietario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"CLIENTE\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "a3b1985d-c470-4582-8fef-dfbe83db348b",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "108d571a-5146-4920-a848-26b3c6d55af4",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "8b794182-6fbd-45b8-8df8-5390c3636f57",
+          "name": "Token CSRF ausente o inválido",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "c3e715b0-8bd3-4cb2-a96d-affb5bdfb886",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.collectionVariables.set(\"mid\",resultado.id)",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.nombre===\"Luna\").to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "503181bd-be30-49af-8cac-24bc8300a6d9",
+      "name": "200 · Consultar una mascota",
+      "request": {
+        "name": "Consultar una mascota",
+        "description": {
+          "content": "Utilice los parámetros indicados. La respuesta incluye la referencia al propietario.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/mascotas/{{mid}}",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "4486fcb5-670c-4ef7-864f-b49349804889",
+          "name": "Mascota con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\",\n  \"propietario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"CLIENTE\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3fdaf825-b98f-4839-8620-e5f1e51e816c",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "9f7cda5d-fc6b-4c14-8810-1a15665dad09",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "44b747fd-ad3c-4c45-a047-bb9b990e67fe",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.id==pm.collectionVariables.get(\"mid\")).to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "name": "Obtener token CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Token CSRF\",()=>pm.response.to.have.status(200))",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "5df4fe18-b62d-4231-9433-2c40ede91fe8",
+      "name": "200 · Reemplazar los cinco datos de la mascota",
+      "request": {
+        "name": "Reemplazar los cinco datos de la mascota",
+        "description": {
+          "content": "Envíe los datos en JSON. El propietario se conserva al actualizar.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/mascotas/{{mid}}",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "PUT",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Luna Sur\",\n  \"especie\": \"Felina\",\n  \"raza\": \"Mestiza\",\n  \"fechaNacimiento\": \"2022-04-15\",\n  \"sexo\": \"Hembra\"\n}"
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "0cdf1bc5-1173-4a8c-ad9d-c4b7681a471f",
+          "name": "Mascota con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\",\n  \"propietario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"CLIENTE\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "c148676b-1632-47d2-a7ee-da445bece94b",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3825ddba-da43-446b-8968-427faa3fdbff",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "ca9a62cd-1198-4e24-9fd7-745582b71eee",
+          "name": "Token CSRF ausente o inválido",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "9abcfe59-c98a-4538-a273-1cdf1d6387c5",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.nombre===\"Luna Sur\").to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "776ac959-3f5a-41b0-97db-d703acff5fab",
+      "name": "200 · Listar mascotas del propietario",
+      "request": {
+        "name": "Listar mascotas del propietario",
+        "description": {
+          "content": "Devuelve una lista vacía cuando no hay resultados.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/mascotas/propietario/1",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "b69dd01e-90a1-44b0-b616-d818dd6502d7",
+          "name": "Lista de mascotas o [] sin coincidencias",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"CLIENTE\"\n    }\n  },\n  {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"ADMIN\"\n    }\n  }\n]",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3fb69654-b49c-4249-8383-80d18055f5ea",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "e0820d96-ae9e-46df-b7e9-cd27b7f1cfc4",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "e2ea55d1-2c01-4936-9841-5b92c29df784",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.some(m=>m.id==pm.collectionVariables.get(\"mid\"))).to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "name": "Obtener token CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Token CSRF\",()=>pm.response.to.have.status(200))",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed4f2854-167e-461d-8640-e2fe431e6757",
+      "name": "200 · Agendar una cita en estado Agendada",
+      "request": {
+        "name": "Agendar una cita en estado Agendada",
+        "description": {
+          "content": "Utilice los parámetros indicados. La respuesta incluye la referencia al veterinario.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas?mascotaId={{mid}}&veterinarioId=2&fechaHora=2030-05-10T10:00:00&motivo=Control",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "method": "POST",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "4a88e329-ecba-439c-8ceb-941b3177d927",
+          "name": "Cita con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "key": "mascotaId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "key": "veterinarioId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fechaHora en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fechaHora",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Motivo de consulta",
+                    "type": "text/plain"
+                  },
+                  "key": "motivo",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"fechaHora\": \"<dateTime>\",\n  \"estado\": \"<string>\",\n  \"motivo\": \"<string>\",\n  \"mascota\": {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"CLIENTE\"\n    }\n  },\n  \"veterinario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"ADMIN\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "a41ec155-4c98-4b78-9bff-150538ad037a",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "key": "mascotaId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "key": "veterinarioId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fechaHora en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fechaHora",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Motivo de consulta",
+                    "type": "text/plain"
+                  },
+                  "key": "motivo",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "7c9ce3e2-7a0a-4d2f-b484-0dac9bef1b6d",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "key": "mascotaId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "key": "veterinarioId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fechaHora en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fechaHora",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Motivo de consulta",
+                    "type": "text/plain"
+                  },
+                  "key": "motivo",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "5d96d6f6-9b09-4438-bdbf-95389baab298",
+          "name": "Token CSRF ausente o inválido",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "key": "mascotaId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "key": "veterinarioId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fechaHora en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fechaHora",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Motivo de consulta",
+                    "type": "text/plain"
+                  },
+                  "key": "motivo",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {}
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "96a66296-cbef-4570-96e7-4d539b9e3467",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "key": "mascotaId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "key": "veterinarioId",
+                  "value": "<long>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fechaHora en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fechaHora",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Motivo de consulta",
+                    "type": "text/plain"
+                  },
+                  "key": "motivo",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "POST",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.collectionVariables.set(\"cid\",resultado.id)",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.estado===\"Agendada\").to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "2512c3cd-06cf-416b-a988-05f057c26825",
+      "name": "200 · Consultar una cita",
+      "request": {
+        "name": "Consultar una cita",
+        "description": {
+          "content": "Utilice los parámetros indicados. La respuesta incluye la referencia al veterinario.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/{{cid}}",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "f00ad691-4cf7-4c5a-b632-f635d00d1065",
+          "name": "Cita con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"fechaHora\": \"<dateTime>\",\n  \"estado\": \"<string>\",\n  \"motivo\": \"<string>\",\n  \"mascota\": {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"CLIENTE\"\n    }\n  },\n  \"veterinario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"ADMIN\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3a71303f-0d8b-4b2b-bb9c-aa28d6ec3889",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "45544992-f550-4046-9628-baacd12b730b",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "046c1139-6ad0-485c-9369-ef75ab7b4c93",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.id==pm.collectionVariables.get(\"cid\")).to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "name": "Obtener token CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Token CSRF\",()=>pm.response.to.have.status(200))",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e4ce0526-e86f-4f66-b955-5d62377319f7",
+      "name": "200 · Cambiar el estado de una cita",
+      "request": {
+        "name": "Cambiar el estado de una cita",
+        "description": {
+          "content": "Utilice los parámetros indicados. La respuesta incluye la referencia al veterinario.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/{{cid}}/estado?estado=Completada",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "method": "PUT",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "d1d5f616-3f8c-4913-b863-8b413fb62b79",
+          "name": "Cita con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id",
+                "estado"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Nuevo estado de la cita",
+                    "type": "text/plain"
+                  },
+                  "key": "estado",
+                  "value": "<string>"
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"fechaHora\": \"<dateTime>\",\n  \"estado\": \"<string>\",\n  \"motivo\": \"<string>\",\n  \"mascota\": {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"CLIENTE\"\n    }\n  },\n  \"veterinario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"ADMIN\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "a6d52a45-2f85-4d41-a3a0-eb0bb91efcb4",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id",
+                "estado"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Nuevo estado de la cita",
+                    "type": "text/plain"
+                  },
+                  "key": "estado",
+                  "value": "<string>"
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "7800e349-a69b-42cc-9243-698b2eabf497",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id",
+                "estado"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Nuevo estado de la cita",
+                    "type": "text/plain"
+                  },
+                  "key": "estado",
+                  "value": "<string>"
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "243be896-3c72-4c7a-964f-3b0a0ada38f0",
+          "name": "Token CSRF ausente o inválido",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id",
+                "estado"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Nuevo estado de la cita",
+                    "type": "text/plain"
+                  },
+                  "key": "estado",
+                  "value": "<string>"
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {}
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "05df3b72-16a6-4a91-8e59-4a4f744fb4fb",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id",
+                "estado"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Nuevo estado de la cita",
+                    "type": "text/plain"
+                  },
+                  "key": "estado",
+                  "value": "<string>"
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "PUT",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.estado===\"Completada\").to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "9bc6b9cf-af97-4db8-acbf-7edfc2f8a4b8",
+      "name": "200 · Listar citas de una mascota",
+      "request": {
+        "name": "Listar citas de una mascota",
+        "description": {
+          "content": "Devuelve una lista vacía cuando no hay resultados.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/mascota/{{mid}}",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "9d2f2087-3b04-4003-9358-a7183b71d30d",
+          "name": "Lista de citas o [] sin coincidencias",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "mascota",
+                ":mascotaId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "mascotaId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"VETERINARIO\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"ADMIN\"\n    }\n  },\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"ADMIN\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"VETERINARIO\"\n    }\n  }\n]",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "91f7c601-c4e7-41ba-a614-4a1a04e888c8",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "mascota",
+                ":mascotaId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "mascotaId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "e20d2bb9-2c33-4cd5-be31-2e14fda49355",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "mascota",
+                ":mascotaId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "mascotaId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "111e5ba1-b0d9-4172-a103-6a04019f15bb",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "mascota",
+                ":mascotaId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "mascotaId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.some(c=>c.id==pm.collectionVariables.get(\"cid\") && c.estado===\"Completada\")).to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "cde3db0b-427a-47db-9427-be5837dc78cd",
+      "name": "200 · Consultar la agenda del veterinario",
+      "request": {
+        "name": "Consultar la agenda del veterinario",
+        "description": {
+          "content": "Devuelve una lista vacía cuando no hay resultados.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/veterinario/2",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "6a6e8ce4-d0ca-417f-89ab-6923511b622f",
+          "name": "Lista de citas o [] sin coincidencias",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "veterinario",
+                ":veterinarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "veterinarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"VETERINARIO\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"ADMIN\"\n    }\n  },\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"ADMIN\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"VETERINARIO\"\n    }\n  }\n]",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "975ed48d-8e5c-43d4-988b-521de0f5b1e3",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "veterinario",
+                ":veterinarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "veterinarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "13c12f71-c07b-48da-a5e9-335ba646022a",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "veterinario",
+                ":veterinarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "veterinarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "507fe405-aae7-42f1-9b75-8dce7e48ba93",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "veterinario",
+                ":veterinarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de veterinario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "veterinarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.some(c=>c.id==pm.collectionVariables.get(\"cid\") && c.estado===\"Completada\")).to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "b583cb5f-3940-4fd1-9b15-00aaa2e60282",
+      "name": "200 · Buscar citas entre fechas inclusivas",
+      "request": {
+        "name": "Buscar citas entre fechas inclusivas",
+        "description": {
+          "content": "Incluye ambos extremos en hora local.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/entre-fechas?inicio=2030-05-10T00:00:00&fin=2030-05-11T00:00:00",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "6ff0b696-7290-4229-b146-695eb92fd449",
+          "name": "Lista de citas o [] sin coincidencias",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"VETERINARIO\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"ADMIN\"\n    }\n  },\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"ADMIN\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"VETERINARIO\"\n    }\n  }\n]",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "c9643605-b36c-4f36-b993-006715c6df36",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "ca634b63-eae5-4603-bec2-590f15d16c88",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "4e311e1c-17b8-4254-93be-689c5ea5ddcd",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))",
+              "const resultado=pm.response.json()",
+              "pm.test(\"Contenido esperado\",()=>pm.expect(resultado.some(c=>c.id==pm.collectionVariables.get(\"cid\") && c.estado===\"Completada\")).to.be.true)"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "name": "Obtener token CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Token CSRF\",()=>pm.response.to.have.status(200))",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1ef2d78b-1b98-4108-9a36-2e6e7e2c1017",
+      "name": "204 · Cancelar y eliminar la cita",
+      "request": {
+        "name": "Cancelar y eliminar la cita",
+        "description": {
+          "content": "La eliminación es idempotente.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/{{cid}}",
+        "method": "DELETE",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ]
+      },
+      "response": [
+        {
+          "id": "f1710c86-1531-45df-9000-08d1265975a9",
+          "name": "Eliminación sin cuerpo",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "dfeaebff-738e-4aeb-8005-d98f8f5b6b6b",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "f1f2c418-df52-478e-aef6-cd0cd119c4b5",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "d670d58d-61e2-4306-8eae-6277cffd4bc2",
+          "name": "Token CSRF ausente o inválido",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "41904889-891d-49cb-87c5-fb9306115714",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204))",
+              "pm.test(\"Sin cuerpo\",()=>pm.expect(pm.response.text()).to.eql(\"\"))"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "name": "Obtener token CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Token CSRF\",()=>pm.response.to.have.status(200))",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "248b1cf8-9371-4e83-9d3e-1767cb47ae4c",
+      "name": "204 · Eliminar la mascota y sus registros asociados",
+      "request": {
+        "name": "Eliminar la mascota y sus registros asociados",
+        "description": {
+          "content": "La eliminación es idempotente.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/mascotas/{{mid}}",
+        "method": "DELETE",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ]
+      },
+      "response": [
+        {
+          "id": "84f4ee5a-74e8-4ff5-b2b1-9cbf0692b292",
+          "name": "Eliminación sin cuerpo",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "59870396-a3e8-40be-ba65-8bd3b3753c15",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "6cf50187-91ae-411d-bdf1-3c1da501888e",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "a475fb8e-8710-448d-a4ad-bb80ef8d0cbf",
+          "name": "Token CSRF ausente o inválido",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3cab6876-b30d-4a5c-a1d8-9622326bf6e3",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "DELETE",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204))",
+              "pm.test(\"Sin cuerpo\",()=>pm.expect(pm.response.text()).to.eql(\"\"))"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "2512c3cd-06cf-416b-a988-05f057c26825",
+      "name": "404 · Consultar una cita",
+      "request": {
+        "name": "Consultar una cita",
+        "description": {
+          "content": "Utilice los parámetros indicados. La respuesta incluye la referencia al veterinario.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/{{cid}}",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "f00ad691-4cf7-4c5a-b632-f635d00d1065",
+          "name": "Cita con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"fechaHora\": \"<dateTime>\",\n  \"estado\": \"<string>\",\n  \"motivo\": \"<string>\",\n  \"mascota\": {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"CLIENTE\"\n    }\n  },\n  \"veterinario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"ADMIN\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3a71303f-0d8b-4b2b-bb9c-aa28d6ec3889",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "45544992-f550-4046-9628-baacd12b730b",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "046c1139-6ad0-485c-9369-ef75ab7b4c93",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la cita",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404))"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "503181bd-be30-49af-8cac-24bc8300a6d9",
+      "name": "404 · Consultar una mascota",
+      "request": {
+        "name": "Consultar una mascota",
+        "description": {
+          "content": "Utilice los parámetros indicados. La respuesta incluye la referencia al propietario.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/mascotas/{{mid}}",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "4486fcb5-670c-4ef7-864f-b49349804889",
+          "name": "Mascota con sus datos actuales",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "{\n  \"id\": \"<long>\",\n  \"nombre\": \"<string>\",\n  \"especie\": \"<string>\",\n  \"raza\": \"<string>\",\n  \"fechaNacimiento\": \"<date>\",\n  \"sexo\": \"<string>\",\n  \"propietario\": {\n    \"id\": \"<long>\",\n    \"rol\": \"CLIENTE\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3fdaf825-b98f-4839-8620-e5f1e51e816c",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "9f7cda5d-fc6b-4c14-8810-1a15665dad09",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "44b747fd-ad3c-4c45-a047-bb9b990e67fe",
+          "name": "Recurso o referencia inexistente",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de la mascota",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "id"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404))"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "b583cb5f-3940-4fd1-9b15-00aaa2e60282",
+      "name": "400 · Buscar citas entre fechas inclusivas",
+      "request": {
+        "name": "Buscar citas entre fechas inclusivas",
+        "description": {
+          "content": "Incluye ambos extremos en hora local.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/citas/entre-fechas?inicio=invalido&fin=2030-05-11T00:00:00",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "cliente@demo.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-7",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "6ff0b696-7290-4229-b146-695eb92fd449",
+          "name": "Lista de citas o [] sin coincidencias",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"VETERINARIO\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"ADMIN\"\n    }\n  },\n  {\n    \"id\": \"<long>\",\n    \"fechaHora\": \"<dateTime>\",\n    \"estado\": \"<string>\",\n    \"motivo\": \"<string>\",\n    \"mascota\": {\n      \"id\": \"<long>\",\n      \"nombre\": \"<string>\",\n      \"especie\": \"<string>\",\n      \"raza\": \"<string>\",\n      \"fechaNacimiento\": \"<date>\",\n      \"sexo\": \"<string>\",\n      \"propietario\": {\n        \"id\": \"<long>\",\n        \"rol\": \"ADMIN\"\n      }\n    },\n    \"veterinario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"VETERINARIO\"\n    }\n  }\n]",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "c9643605-b36c-4f36-b993-006715c6df36",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "ca634b63-eae5-4603-bec2-590f15d16c88",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "4e311e1c-17b8-4254-93be-689c5ea5ddcd",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "citas",
+                "entre-fechas"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) inicio en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "inicio",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) fin en hora local ISO 8601",
+                    "type": "text/plain"
+                  },
+                  "key": "fin",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400))"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "776ac959-3f5a-41b0-97db-d703acff5fab",
+      "name": "401 · Listar mascotas del propietario",
+      "request": {
+        "name": "Listar mascotas del propietario",
+        "description": {
+          "content": "Devuelve una lista vacía cuando no hay resultados.",
+          "type": "text/plain"
+        },
+        "url": "{{baseUrl}}/api/mascotas/propietario/1",
+        "header": [],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "id": "b69dd01e-90a1-44b0-b616-d818dd6502d7",
+          "name": "Lista de mascotas o [] sin coincidencias",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              },
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "*/*"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"CLIENTE\"\n    }\n  },\n  {\n    \"id\": \"<long>\",\n    \"nombre\": \"<string>\",\n    \"especie\": \"<string>\",\n    \"raza\": \"<string>\",\n    \"fechaNacimiento\": \"<date>\",\n    \"sexo\": \"<string>\",\n    \"propietario\": {\n      \"id\": \"<long>\",\n      \"rol\": \"ADMIN\"\n    }\n  }\n]",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "3fb69654-b49c-4249-8383-80d18055f5ea",
+          "name": "Parámetros o formato incorrectos",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "e0820d96-ae9e-46df-b7e9-cd27b7f1cfc4",
+          "name": "Autenticación requerida",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "e2ea55d1-2c01-4936-9841-5b92c29df784",
+          "name": "Not Found",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "api",
+                "mascotas",
+                "propietario",
+                ":propietarioId"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ID de propietario",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "<long>",
+                  "key": "propietarioId"
+                }
+              ]
+            },
+            "header": [
+              {
+                "description": {
+                  "content": "Added as a part of security scheme: basic",
+                  "type": "text/plain"
+                },
+                "key": "Authorization",
+                "value": "Basic <credentials>"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [],
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401))"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8089"
+    }
+  ],
+  "info": {
+    "_postman_id": "5f535e16-16ce-4261-bb2d-3b6ee5b8c2a7",
+    "name": "PetSalud | Validación del contrato",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "Agenda clínica y registro de mascotas. Use Authorize con HTTP Basic. Para escritura obtenga la cookie y el token de GET /csrf y envíe X-XSRF-TOKEN.",
+      "type": "text/plain"
+    }
+  }
+}

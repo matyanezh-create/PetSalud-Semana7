@@ -1,0 +1,123 @@
+newman
+
+PetSalud | Validación del contrato
+
+→ Obtener token CSRF
+  GET http://localhost:8089/csrf [200 OK, 503B, 29ms]
+  √  Token CSRF
+
+→ 200 · Registrar una mascota del propietario
+  POST http://localhost:8089/api/mascotas/propietario/1 [200 OK, 632B, 58ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ 200 · Consultar una mascota
+  GET http://localhost:8089/api/mascotas/2 [200 OK, 632B, 56ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ Obtener token CSRF
+  GET http://localhost:8089/csrf [200 OK, 434B, 4ms]
+  √  Token CSRF
+
+→ 200 · Reemplazar los cinco datos de la mascota
+  PUT http://localhost:8089/api/mascotas/2 [200 OK, 636B, 55ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ 200 · Listar mascotas del propietario
+  GET http://localhost:8089/api/mascotas/propietario/1 [200 OK, 638B, 55ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ Obtener token CSRF
+  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
+  √  Token CSRF
+
+→ 200 · Agendar una cita en estado Agendada
+  POST http://localhost:8089/api/citas?mascotaId=2&veterinarioId=2&fechaHora=2030-05-10T10:00:00&motivo=Control [200 OK, 771B, 57ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ 200 · Consultar una cita
+  GET http://localhost:8089/api/citas/2 [200 OK, 771B, 55ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ Obtener token CSRF
+  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
+  √  Token CSRF
+
+→ 200 · Cambiar el estado de una cita
+  PUT http://localhost:8089/api/citas/2/estado?estado=Completada [200 OK, 773B, 56ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ 200 · Listar citas de una mascota
+  GET http://localhost:8089/api/citas/mascota/2 [200 OK, 775B, 55ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ 200 · Consultar la agenda del veterinario
+  GET http://localhost:8089/api/citas/veterinario/2 [200 OK, 775B, 55ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ 200 · Buscar citas entre fechas inclusivas
+  GET http://localhost:8089/api/citas/entre-fechas?inicio=2030-05-10T00:00:00&fin=2030-05-11T00:00:00 [200 OK, 775B, 56ms]
+  √  HTTP 200
+  √  Contenido esperado
+
+→ Obtener token CSRF
+  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
+  √  Token CSRF
+
+→ 204 · Cancelar y eliminar la cita
+  DELETE http://localhost:8089/api/citas/2 [204 No Content, 434B, 58ms]
+  √  HTTP 204
+  √  Sin cuerpo
+
+→ Obtener token CSRF
+  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
+  √  Token CSRF
+
+→ 204 · Eliminar la mascota y sus registros asociados
+  DELETE http://localhost:8089/api/mascotas/2 [204 No Content, 434B, 69ms]
+  √  HTTP 204
+  √  Sin cuerpo
+
+→ 404 · Consultar una cita
+  GET http://localhost:8089/api/citas/2 [404 Not Found, 452B, 56ms]
+  √  HTTP 404
+
+→ 404 · Consultar una mascota
+  GET http://localhost:8089/api/mascotas/2 [404 Not Found, 452B, 55ms]
+  √  HTTP 404
+
+→ 400 · Buscar citas entre fechas inclusivas
+  GET http://localhost:8089/api/citas/entre-fechas?inicio=invalido&fin=2030-05-11T00:00:00 [400 Bad Request, 425B, 58ms]
+  √  HTTP 400
+
+→ 401 · Listar mascotas del propietario
+  GET http://localhost:8089/api/mascotas/propietario/1 [401 Unauthorized, 342B, 10ms]
+  √  HTTP 401
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               22 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               22 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               34 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 2.7s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 2.92kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 41ms [min: 3ms, max: 69ms, s.d.: 23ms] │
+└───────────────────────────────────────────────────────────────┘
