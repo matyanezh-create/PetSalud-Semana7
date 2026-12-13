@@ -1,0 +1,834 @@
+{
+  "/api/usuarios/{id}": {
+    "id": 1,
+    "email": "ana@example.test",
+    "nombre": "Ana",
+    "apellido": null,
+    "telefono": null,
+    "direccion": null,
+    "rol": "CLIENTE",
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/usuarios/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/usuarios"
+      },
+      "ventas": {
+        "href": "http://localhost:8080/api/ventas/usuario/1"
+      },
+      "recompensas": {
+        "href": "http://localhost:8080/api/recompensas/usuario/1"
+      },
+      "mascotas": {
+        "href": "http://localhost:8080/api/mascotas/propietario/1"
+      },
+      "notificaciones": {
+        "href": "http://localhost:8080/api/notificaciones/usuario/1"
+      }
+    }
+  },
+  "/api/productos/{id}": {
+    "id": 1,
+    "nombre": "Champú",
+    "descripcion": null,
+    "precio": 5990.0,
+    "stock": 6,
+    "categoria": "Higiene",
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/productos/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/productos"
+      }
+    }
+  },
+  "/api/mascotas/{id}": {
+    "id": 1,
+    "nombre": "Luna",
+    "especie": "Canina",
+    "raza": null,
+    "fechaNacimiento": null,
+    "sexo": null,
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/mascotas/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/mascotas"
+      },
+      "propietario": {
+        "href": "http://localhost:8080/api/usuarios/1"
+      },
+      "citas": {
+        "href": "http://localhost:8080/api/citas/mascota/1"
+      },
+      "expedientes": {
+        "href": "http://localhost:8080/api/expedientes/mascota/1"
+      }
+    }
+  },
+  "/api/ventas": {
+    "_embedded": {
+      "ventas": [
+        {
+          "id": 1,
+          "fecha": "2027-03-10T09:30:00",
+          "total": 5990.0,
+          "productos": [
+            {
+              "id": 1,
+              "nombre": "Champú",
+              "descripcion": null,
+              "precio": 5990.0,
+              "stock": 6,
+              "categoria": "Higiene"
+            }
+          ],
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/ventas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/ventas"
+            },
+            "usuario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            },
+            "producto": {
+              "href": "http://localhost:8080/api/productos/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/ventas"
+      }
+    }
+  },
+  "/api/recompensas/usuario/{usuarioId}": {
+    "_embedded": {
+      "recompensas": [
+        {
+          "id": 1,
+          "puntos": 60,
+          "descripcion": "Compra",
+          "fecha": "2027-03-10T09:30:00",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/recompensas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/recompensas"
+            },
+            "usuario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/recompensas/usuario/1"
+      }
+    }
+  },
+  "/api/productos": {
+    "_embedded": {
+      "productos": [
+        {
+          "id": 1,
+          "nombre": "Champú",
+          "descripcion": null,
+          "precio": 5990.0,
+          "stock": 6,
+          "categoria": "Higiene",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/productos/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/productos"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/productos"
+      }
+    }
+  },
+  "/api/notificaciones/usuario/{usuarioId}": {
+    "_embedded": {
+      "notificaciones": [
+        {
+          "id": 1,
+          "mensaje": "Control de Luna",
+          "tipo": "Recordatorio",
+          "fecha": "2027-03-10T09:30:00",
+          "leida": false,
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/notificaciones/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/notificaciones"
+            },
+            "usuario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/notificaciones/usuario/1"
+      }
+    }
+  },
+  "/api/mascotas/propietario/{propietarioId}": {
+    "_embedded": {
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "Luna",
+          "especie": "Canina",
+          "raza": null,
+          "fechaNacimiento": null,
+          "sexo": null,
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/mascotas"
+            },
+            "propietario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            },
+            "citas": {
+              "href": "http://localhost:8080/api/citas/mascota/1"
+            },
+            "expedientes": {
+              "href": "http://localhost:8080/api/expedientes/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/mascotas/propietario/1"
+      }
+    }
+  },
+  "/api/expedientes": {
+    "_embedded": {
+      "expedientes": [
+        {
+          "id": 1,
+          "fecha": "2027-03-10T09:30:00",
+          "descripcion": "Revisión de Luna",
+          "diagnostico": "Otitis",
+          "tratamiento": "Control en siete días",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/expedientes/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/expedientes"
+            },
+            "veterinario": {
+              "href": "http://localhost:8080/api/usuarios/2"
+            },
+            "mascota": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "citas": {
+              "href": "http://localhost:8080/api/citas/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/expedientes"
+      }
+    }
+  },
+  "/api/citas": {
+    "_embedded": {
+      "citas": [
+        {
+          "id": 1,
+          "fechaHora": "2027-03-10T09:30:00",
+          "estado": "Completada",
+          "motivo": "Control",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/citas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/citas"
+            },
+            "veterinario": {
+              "href": "http://localhost:8080/api/usuarios/2"
+            },
+            "mascota": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "expedientes": {
+              "href": "http://localhost:8080/api/expedientes/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/citas"
+      }
+    }
+  },
+  "/api/ventas/{id}": {
+    "id": 1,
+    "fecha": "2027-03-10T09:30:00",
+    "total": 5990.0,
+    "productos": [
+      {
+        "id": 1,
+        "nombre": "Champú",
+        "descripcion": null,
+        "precio": 5990.0,
+        "stock": 6,
+        "categoria": "Higiene"
+      }
+    ],
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/ventas/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/ventas"
+      },
+      "usuario": {
+        "href": "http://localhost:8080/api/usuarios/1"
+      },
+      "producto": {
+        "href": "http://localhost:8080/api/productos/1"
+      }
+    }
+  },
+  "/api/ventas/usuario/{usuarioId}": {
+    "_embedded": {
+      "ventas": [
+        {
+          "id": 1,
+          "fecha": "2027-03-10T09:30:00",
+          "total": 5990.0,
+          "productos": [
+            {
+              "id": 1,
+              "nombre": "Champú",
+              "descripcion": null,
+              "precio": 5990.0,
+              "stock": 6,
+              "categoria": "Higiene"
+            }
+          ],
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/ventas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/ventas"
+            },
+            "usuario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            },
+            "producto": {
+              "href": "http://localhost:8080/api/productos/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/ventas/usuario/1"
+      }
+    }
+  },
+  "/api/usuarios": {
+    "_embedded": {
+      "usuarios": [
+        {
+          "id": 1,
+          "email": "ana@example.test",
+          "nombre": "Ana",
+          "apellido": null,
+          "telefono": null,
+          "direccion": null,
+          "rol": "CLIENTE",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/usuarios"
+            },
+            "ventas": {
+              "href": "http://localhost:8080/api/ventas/usuario/1"
+            },
+            "recompensas": {
+              "href": "http://localhost:8080/api/recompensas/usuario/1"
+            },
+            "mascotas": {
+              "href": "http://localhost:8080/api/mascotas/propietario/1"
+            },
+            "notificaciones": {
+              "href": "http://localhost:8080/api/notificaciones/usuario/1"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "email": "vet@example.test",
+          "nombre": "Luis",
+          "apellido": null,
+          "telefono": null,
+          "direccion": null,
+          "rol": "VETERINARIO",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/usuarios/2"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/usuarios"
+            },
+            "ventas": {
+              "href": "http://localhost:8080/api/ventas/usuario/2"
+            },
+            "recompensas": {
+              "href": "http://localhost:8080/api/recompensas/usuario/2"
+            },
+            "mascotas": {
+              "href": "http://localhost:8080/api/mascotas/propietario/2"
+            },
+            "notificaciones": {
+              "href": "http://localhost:8080/api/notificaciones/usuario/2"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/usuarios"
+      }
+    }
+  },
+  "/api/recompensas": {
+    "_embedded": {
+      "recompensas": [
+        {
+          "id": 1,
+          "puntos": 60,
+          "descripcion": "Compra",
+          "fecha": "2027-03-10T09:30:00",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/recompensas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/recompensas"
+            },
+            "usuario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/recompensas"
+      }
+    }
+  },
+  "/api/recompensas/{id}": {
+    "id": 1,
+    "puntos": 60,
+    "descripcion": "Compra",
+    "fecha": "2027-03-10T09:30:00",
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/recompensas/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/recompensas"
+      },
+      "usuario": {
+        "href": "http://localhost:8080/api/usuarios/1"
+      }
+    }
+  },
+  "/api/productos/stock-bajo": {
+    "_embedded": {
+      "productos": [
+        {
+          "id": 1,
+          "nombre": "Champú",
+          "descripcion": null,
+          "precio": 5990.0,
+          "stock": 6,
+          "categoria": "Higiene",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/productos/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/productos"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/productos/stock-bajo?cantidad=10"
+      }
+    }
+  },
+  "/api/productos/categoria": {
+    "_embedded": {
+      "productos": [
+        {
+          "id": 1,
+          "nombre": "Champú",
+          "descripcion": null,
+          "precio": 5990.0,
+          "stock": 6,
+          "categoria": "Higiene",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/productos/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/productos"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/productos/categoria?categoria=Higiene"
+      }
+    }
+  },
+  "/api/notificaciones": {
+    "_embedded": {
+      "notificaciones": [
+        {
+          "id": 1,
+          "mensaje": "Control de Luna",
+          "tipo": "Recordatorio",
+          "fecha": "2027-03-10T09:30:00",
+          "leida": false,
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/notificaciones/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/notificaciones"
+            },
+            "usuario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/notificaciones"
+      }
+    }
+  },
+  "/api/notificaciones/{id}": {
+    "id": 1,
+    "mensaje": "Control de Luna",
+    "tipo": "Recordatorio",
+    "fecha": "2027-03-10T09:30:00",
+    "leida": false,
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/notificaciones/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/notificaciones"
+      },
+      "usuario": {
+        "href": "http://localhost:8080/api/usuarios/1"
+      }
+    }
+  },
+  "/api/notificaciones/usuario/{usuarioId}/no-leidas": {
+    "_embedded": {
+      "notificaciones": [
+        {
+          "id": 1,
+          "mensaje": "Control de Luna",
+          "tipo": "Recordatorio",
+          "fecha": "2027-03-10T09:30:00",
+          "leida": false,
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/notificaciones/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/notificaciones"
+            },
+            "usuario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/notificaciones/usuario/1/no-leidas"
+      }
+    }
+  },
+  "/api/mascotas": {
+    "_embedded": {
+      "mascotas": [
+        {
+          "id": 1,
+          "nombre": "Luna",
+          "especie": "Canina",
+          "raza": null,
+          "fechaNacimiento": null,
+          "sexo": null,
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/mascotas"
+            },
+            "propietario": {
+              "href": "http://localhost:8080/api/usuarios/1"
+            },
+            "citas": {
+              "href": "http://localhost:8080/api/citas/mascota/1"
+            },
+            "expedientes": {
+              "href": "http://localhost:8080/api/expedientes/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/mascotas"
+      }
+    }
+  },
+  "/api/expedientes/{id}": {
+    "id": 1,
+    "fecha": "2027-03-10T09:30:00",
+    "descripcion": "Revisión de Luna",
+    "diagnostico": "Otitis",
+    "tratamiento": "Control en siete días",
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/expedientes/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/expedientes"
+      },
+      "veterinario": {
+        "href": "http://localhost:8080/api/usuarios/2"
+      },
+      "mascota": {
+        "href": "http://localhost:8080/api/mascotas/1"
+      },
+      "citas": {
+        "href": "http://localhost:8080/api/citas/mascota/1"
+      }
+    }
+  },
+  "/api/expedientes/mascota/{mascotaId}": {
+    "_embedded": {
+      "expedientes": [
+        {
+          "id": 1,
+          "fecha": "2027-03-10T09:30:00",
+          "descripcion": "Revisión de Luna",
+          "diagnostico": "Otitis",
+          "tratamiento": "Control en siete días",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/expedientes/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/expedientes"
+            },
+            "veterinario": {
+              "href": "http://localhost:8080/api/usuarios/2"
+            },
+            "mascota": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "citas": {
+              "href": "http://localhost:8080/api/citas/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/expedientes/mascota/1"
+      }
+    }
+  },
+  "/api/citas/{id}": {
+    "id": 1,
+    "fechaHora": "2027-03-10T09:30:00",
+    "estado": "Completada",
+    "motivo": "Control",
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/citas/1"
+      },
+      "coleccion": {
+        "href": "http://localhost:8080/api/citas"
+      },
+      "veterinario": {
+        "href": "http://localhost:8080/api/usuarios/2"
+      },
+      "mascota": {
+        "href": "http://localhost:8080/api/mascotas/1"
+      },
+      "expedientes": {
+        "href": "http://localhost:8080/api/expedientes/mascota/1"
+      }
+    }
+  },
+  "/api/citas/veterinario/{veterinarioId}": {
+    "_embedded": {
+      "citas": [
+        {
+          "id": 1,
+          "fechaHora": "2027-03-10T09:30:00",
+          "estado": "Completada",
+          "motivo": "Control",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/citas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/citas"
+            },
+            "veterinario": {
+              "href": "http://localhost:8080/api/usuarios/2"
+            },
+            "mascota": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "expedientes": {
+              "href": "http://localhost:8080/api/expedientes/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/citas/veterinario/2"
+      }
+    }
+  },
+  "/api/citas/mascota/{mascotaId}": {
+    "_embedded": {
+      "citas": [
+        {
+          "id": 1,
+          "fechaHora": "2027-03-10T09:30:00",
+          "estado": "Completada",
+          "motivo": "Control",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/citas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/citas"
+            },
+            "veterinario": {
+              "href": "http://localhost:8080/api/usuarios/2"
+            },
+            "mascota": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "expedientes": {
+              "href": "http://localhost:8080/api/expedientes/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/citas/mascota/1"
+      }
+    }
+  },
+  "/api/citas/entre-fechas": {
+    "_embedded": {
+      "citas": [
+        {
+          "id": 1,
+          "fechaHora": "2027-03-10T09:30:00",
+          "estado": "Completada",
+          "motivo": "Control",
+          "_links": {
+            "self": {
+              "href": "http://localhost:8080/api/citas/1"
+            },
+            "coleccion": {
+              "href": "http://localhost:8080/api/citas"
+            },
+            "veterinario": {
+              "href": "http://localhost:8080/api/usuarios/2"
+            },
+            "mascota": {
+              "href": "http://localhost:8080/api/mascotas/1"
+            },
+            "expedientes": {
+              "href": "http://localhost:8080/api/expedientes/mascota/1"
+            }
+          }
+        }
+      ]
+    },
+    "_links": {
+      "self": {
+        "href": "http://localhost:8080/api/citas/entre-fechas?inicio=2027-01-01T00:00:00&fin=2027-12-31T23:59:59"
+      }
+    }
+  }
+}

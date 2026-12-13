@@ -60,4 +60,8 @@ public class NotificacionServiceImpl implements NotificacionService {
     public void eliminarNotificacion(Long id) {
         notificacionRepository.deleteById(id);
     }
+
+    public java.util.List<Notificacion> listarTodos() {
+        return notificacionRepository.findAll();
+    }
 }

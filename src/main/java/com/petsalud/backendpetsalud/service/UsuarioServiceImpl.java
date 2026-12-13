@@ -22,6 +22,8 @@ public class UsuarioServiceImpl implements UsuarioService {
         if (usuarioExistente.isPresent()) {
             throw new IllegalArgumentException("El email ya está registrado");
         }
+        usuario.setRol(com.petsalud.backendpetsalud.entity.Rol.CLIENTE);
+        usuario.setPassword(new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode(usuario.getPassword()));
         return usuarioRepository.save(usuario);
     }
 
@@ -57,3 +59,4 @@ public class UsuarioServiceImpl implements UsuarioService {
         return usuarioRepository.findAll();
     }
 }
+

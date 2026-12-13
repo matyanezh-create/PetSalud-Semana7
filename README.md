@@ -1,52 +1,41 @@
-# PetSalud · Semana 7 · Forma B
+# PetSalud | PBY2202 · Semana 8 · Forma B
 
-API de Citas y Mascotas con Java 17, Spring Boot 3.3.6, Spring Security y springdoc 2.6.0. El contrato se obtiene de los controladores y los modelos de src/main/java/com/petsalud/backendpetsalud.
+Aplicación Spring Boot 3.3.6, Java 17, Maven Wrapper 3.9.9. Ocho módulos en un único proceso. Incluye 48 operaciones, autenticación HTTP Basic, CSRF, HAL y documentación OpenAPI 3.0.1.
 
-## Ejecución en Windows
+## Iniciar la demostración local
 
-Descomprimir el proyecto. Abrir PowerShell donde está pom.xml con JDK 17 y JAVA_HOME configurado. La primera descarga de Maven y sus dependencias requiere internet.
+Con JDK 17 en JAVA_HOME, extrae el ZIP y abre PowerShell en la carpeta del pom.xml. La primera compilación descarga dependencias.
 
-~~~powershell
-.\mvnw.cmd "-DforkCount=0" package
-java -jar target/petsalud-semana7.jar --spring.profiles.active=demo --server.port=8089
-~~~
+```powershell
+.\mvnw.cmd clean verify
+java -jar target/PetSalud-API.jar --server.port=18086
+```
 
-En Linux o macOS usar sh mvnw en lugar de .\mvnw.cmd. También se puede abrir pom.xml en el IDE y sincronizar Maven. El perfil demo usa H2 en memoria, solo escucha en 127.0.0.1 y reinicia los datos al cerrar con Ctrl+C. Usar exclusivamente datos ficticios. No desplegar demo en producción.
+Para ejecutar directamente el JAR adjunto, usa el mismo comando sin el prefijo target/. Abre http://127.0.0.1:18086/swagger-ui.html y consulta http://127.0.0.1:18086/v3/api-docs. Sin el parámetro de puerto se usa 8080. Los ejemplos de Swagger ilustran ese puerto predeterminado. Los enlaces reales se calculan según la solicitud.
 
-- Swagger UI en http://localhost:8089/swagger-ui.html
-- Contrato en http://localhost:8089/v3/api-docs
-- Para el puerto estándar 8080 omitir --server.port=8089 y ajustar baseUrl en la colección.
-- En Authorize ingresar cliente@demo.test y Demo-7. El cliente tiene ID 1 y el veterinario ID 2.
+El perfil demo solo escucha en la interfaz local. H2 se reinicia en cada arranque. Acceso ficticio para Authorize en Swagger UI con ana@example.test y Demo-2026!. Prueba GET /api/citas/1 y sigue _links.expedientes.href. Consulta GET /api/csrf justo antes de cada escritura. Conserva la cookie XSRF-TOKEN y usa su valor en la cabecera X-XSRF-TOKEN. Swagger UI tiene habilitada la integración CSRF.
 
-## Prueba manual en Swagger UI
+## Reproducir las pruebas de Postman
 
-Pulsar Try it out y Execute. Usar los ID devueltos en cada alta. En una base recién iniciada ambas altas asignan ID 1.
+1. Importa docs/openapi.json en Postman como OpenAPI. La conversión realizada con openapi-to-postmanv2 se conserva en docs/Importacion.postman_collection.json.
+2. Inicia una instancia demo limpia en 18086. Importa docs/Pruebas.postman_collection.json y ejecuta la colección completa una vez en orden con cookies habilitadas. La variable baseUrl apunta al servidor local. La colección modifica datos de prueba, por lo que solo se debe ejecutar en demo. Reinicia la aplicación antes de repetir.
+3. La alternativa de línea de comandos utilizada para comprobar las solicitudes fue Newman. Con Node y npm instalados se puede repetir con el siguiente comando.
 
-1. Registrar la mascota mediante POST /api/mascotas/propietario/1 con este cuerpo.
+```powershell
+npx newman run docs/Pruebas.postman_collection.json
+```
 
-~~~json
-{"nombre":"Luna","especie":"Felina","raza":"Mestiza","fechaNacimiento":"2022-04-15","sexo":"Hembra"}
-~~~
+La ejecución de referencia incluyó 67 solicitudes y 106 aserciones. El token se obtiene 20 veces. Se validan códigos y enlaces self. La colección crea recursos antes de eliminar los registros de prueba. Los ID presuponen una instancia recién iniciada.
 
-2. Consultar GET /api/mascotas/1. En PUT /api/mascotas/1 enviar los cinco campos con nombre Luna Sur. Revisar GET /api/mascotas/propietario/1.
-3. En POST /api/citas usar mascotaId=1, veterinarioId=2, fechaHora=2030-05-10T10:00:00 y motivo=Control. Son parámetros de consulta. Verificar Agendada en GET /api/citas/1.
-4. En PUT /api/citas/1/estado indicar estado=Completada. Consultar /api/citas/mascota/1, /api/citas/veterinario/2 y /api/citas/entre-fechas con inicio=2030-05-10T00:00:00 y fin=2030-05-11T00:00:00.
-5. Hacer DELETE /api/citas/1 y DELETE /api/mascotas/1. Ambos deben devolver 204. Consultar nuevamente los ID para comprobar 404. El borrado es físico.
+## Mapa del código y evidencias
 
-El navegador usa la cookie XSRF-TOKEN. Otros clientes deben solicitar GET /csrf sin autenticación antes de cada escritura, conservar la cookie y enviar el valor token en X-XSRF-TOKEN junto con Basic. La colección lo hace automáticamente.
+- src/main/java/com/petsalud/backendpetsalud/Api.java configura OpenAPI, ejemplos, token y carga de datos demo.
+- Enlaces.java concentra la navegación entre recursos. Los controladores declaran las operaciones, los servicios aplican la lógica de negocio y los repositorios acceden a JPA.
+- src/test/java contiene las pruebas de contexto y contrato. Se comprueban errores, autenticación, edición de perfil y navegación.
+- docs contiene la exportación original, respuestas HAL, capturas, la salida de Maven, el recorrido de enlaces y la ejecución de Newman. La validación OAS usó @apidevtools/swagger-parser.
+- Para MySQL, selecciona el perfil mysql y define DB_URL, DB_USER y DB_PASSWORD para un esquema ya creado. Se usa validate. Este perfil no fue probado. Revisa permisos por recurso antes de utilizar datos reales.
 
-## Exportación y validación
+## Publicación
 
-~~~powershell
-curl.exe -fsS http://localhost:8089/v3/api-docs -o contrato-local.json
-npx --yes openapi-to-postmanv2 -s contrato-local.json -o import-local.json -p
-npx --yes newman run docs/PetSalud.postman_collection.json
-~~~
+Sube el contenido de esta carpeta a tu repositorio, conservando .mvn y evitando target y archivos de configuración personales. Verifica que el docente tenga acceso. Copia la URL en el informe y en la entrega del AVA.
 
-Los dos últimos comandos requieren Node.js y npm. En Postman también se puede importar docs/api.json mediante Import y elegir una colección. Para ejecutar los casos en orden importar docs/PetSalud.postman_collection.json y usar Run collection con las cookies activadas. Ejecutar solo en la base demo. La colección toma los ID de las respuestas y elimina los registros creados.
-
-En docs se incluyen api.json sin editar, import.json generado con el conversor de Postman, la colección con pruebas, las respuestas de Swagger UI en ui.json, las capturas PNG y newman.txt. Se esperan 22 solicitudes y 34 comprobaciones sin fallos. La conversión simple no incorpora los scripts de prueba de la colección ejecutable.
-
-## Configuración MySQL
-
-Sin el perfil demo se requieren DB_USER y DB_PASSWORD. DB_URL por defecto apunta a jdbc:mysql://localhost:3306/petsalud. Usar una base de desarrollo vacía con permisos para crear tablas y revisar ddl-auto antes de conectar otras bases. No incluir credenciales reales en el repositorio. Las pruebas adjuntas corresponden exclusivamente a H2.

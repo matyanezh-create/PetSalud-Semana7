@@ -10,4 +10,6 @@ public interface ExpedienteMedicoService {
     Optional<ExpedienteMedico> obtenerRegistroPorId(Long id);
     List<ExpedienteMedico> listarRegistrosPorMascota(Long mascotaId);
     void eliminarRegistro(Long id);
+
+    public java.util.List<ExpedienteMedico> listarTodos();
 }

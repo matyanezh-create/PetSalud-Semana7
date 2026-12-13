@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "fecha": "2027-03-10T09:30:00",
+  "descripcion": "Revisión de Luna",
+  "diagnostico": "Otitis",
+  "tratamiento": "Control en siete días",
+  "_links": {
+    "self": {
+      "href": "http://127.0.0.1:18086/api/expedientes/1"
+    },
+    "coleccion": {
+      "href": "http://127.0.0.1:18086/api/expedientes"
+    },
+    "veterinario": {
+      "href": "http://127.0.0.1:18086/api/usuarios/2"
+    },
+    "mascota": {
+      "href": "http://127.0.0.1:18086/api/mascotas/1"
+    },
+    "citas": {
+      "href": "http://127.0.0.1:18086/api/citas/mascota/1"
+    }
+  }
+}

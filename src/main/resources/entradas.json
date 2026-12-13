@@ -1,0 +1,33 @@
+{
+  "ventas": [
+    1
+  ],
+  "usuarios": {
+    "nombre": "Elena",
+    "email": "elena@example.test",
+    "password": "Prueba-2027!"
+  },
+  "mascotas": {
+    "nombre": "Sol",
+    "especie": "Felina"
+  },
+  "expedientes": {
+    "descripcion": "Consulta",
+    "diagnostico": "Otitis",
+    "tratamiento": "Seguimiento"
+  },
+  "productos": {
+    "nombre": "Cepillo",
+    "precio": 3900,
+    "stock": 5,
+    "categoria": "Higiene"
+  },
+  "notificaciones": {
+    "mensaje": "Próxima visita",
+    "tipo": "Recordatorio"
+  },
+  "recompensas": {
+    "puntos": 15,
+    "descripcion": "Visita"
+  }
+}

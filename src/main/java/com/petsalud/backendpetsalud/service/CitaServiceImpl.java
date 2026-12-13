@@ -79,5 +79,8 @@ public class CitaServiceImpl implements CitaService {
     public List<Cita> listarCitasEntreFechas(LocalDateTime inicio, LocalDateTime fin) {
         return citaRepository.findByFechaHoraBetween(inicio, fin);
     }
-}
 
+    public java.util.List<Cita> listarTodos() {
+        return citaRepository.findAll();
+    }
+}

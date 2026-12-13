@@ -28,7 +28,9 @@ public class VentaServiceImpl implements VentaService {
     private ProductoRepository productoRepository;
 
     @Override
+    @org.springframework.transaction.annotation.Transactional
     public Venta realizarVenta(Long usuarioId, List<Long> productosIds) {
+        if (productosIds == null || productosIds.isEmpty()) throw new IllegalArgumentException("Venta vacía");
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
 

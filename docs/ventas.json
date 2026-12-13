@@ -1,0 +1,29 @@
+{
+  "id": 1,
+  "fecha": "2027-03-10T09:30:00",
+  "total": 5990.0,
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Champú",
+      "descripcion": null,
+      "precio": 5990.0,
+      "stock": 6,
+      "categoria": "Higiene"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "http://127.0.0.1:18086/api/ventas/1"
+    },
+    "coleccion": {
+      "href": "http://127.0.0.1:18086/api/ventas"
+    },
+    "usuario": {
+      "href": "http://127.0.0.1:18086/api/usuarios/1"
+    },
+    "producto": {
+      "href": "http://127.0.0.1:18086/api/productos/1"
+    }
+  }
+}

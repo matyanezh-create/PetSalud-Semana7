@@ -1,0 +1,2531 @@
+{
+  "info": {
+    "name": "PetSalud | Verificación integral",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18086"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/usuarios/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/usuarios/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/usuarios\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/productos/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/productos/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/productos\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/mascotas/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/mascotas/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/mascotas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/ventas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/ventas",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/ventas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/recompensas/usuario/{usuarioId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/recompensas/usuario/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/recompensas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/productos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/productos",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/productos\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/notificaciones/usuario/{usuarioId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/notificaciones/usuario/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/notificaciones\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/mascotas/propietario/{propietarioId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/mascotas/propietario/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/mascotas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/expedientes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expedientes",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/expedientes\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/citas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/citas",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/citas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/ventas/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/ventas/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/ventas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/ventas/usuario/{usuarioId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/ventas/usuario/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/ventas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/usuarios",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/usuarios",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/usuarios\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/recompensas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/recompensas",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/recompensas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/recompensas/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/recompensas/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/recompensas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/productos/stock-bajo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/productos/stock-bajo?cantidad=10",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/productos\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/productos/categoria",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/productos/categoria?categoria=Higiene",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/productos\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/notificaciones",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/notificaciones",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/notificaciones\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/notificaciones/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/notificaciones/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/notificaciones\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/notificaciones/usuario/{usuarioId}/no-leidas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/notificaciones/usuario/1/no-leidas",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/notificaciones\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/mascotas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/mascotas",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/mascotas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/expedientes/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expedientes/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/expedientes\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/expedientes/mascota/{mascotaId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expedientes/mascota/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/expedientes\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/citas/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/citas/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/citas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/citas/veterinario/{veterinarioId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/citas/veterinario/2",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/citas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/citas/mascota/{mascotaId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/citas/mascota/1",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/citas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/citas/entre-fechas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/citas/entre-fechas?inicio=2027-01-01T00%3A00%3A00&fin=2027-12-31T23%3A59%3A59",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/citas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/ventas",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/ventas?usuarioId=1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "[1]"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/ventas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/usuarios/registro",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/usuarios/registro",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Elena\",\"email\":\"elena@example.test\",\"password\":\"Prueba-2027!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/usuarios\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/recompensas/usuario/{usuarioId}",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recompensas/usuario/1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"puntos\":15,\"descripcion\":\"Visita\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/recompensas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/productos",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/productos",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Cepillo\",\"precio\":3900,\"stock\":5,\"categoria\":\"Higiene\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/productos\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/notificaciones/usuario/{usuarioId}",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/notificaciones/usuario/1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mensaje\":\"Próxima visita\",\"tipo\":\"Recordatorio\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/notificaciones\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/mascotas/propietario/{propietarioId}",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/mascotas/propietario/1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Sol\",\"especie\":\"Felina\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/mascotas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/expedientes",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/expedientes?mascotaId=1&veterinarioId=2",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"descripcion\":\"Consulta\",\"diagnostico\":\"Otitis\",\"tratamiento\":\"Seguimiento\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/expedientes\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/citas",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/citas?mascotaId=1&veterinarioId=2&fechaHora=2027-03-12T10%3A30%3A00&motivo=Control",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/citas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/usuarios/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/usuarios/1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Ana\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/usuarios\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/productos/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/productos/1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Champú\",\"precio\":3900,\"stock\":5,\"categoria\":\"Higiene\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/productos\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/notificaciones/{id}/leida",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/notificaciones/1/leida",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/mascotas/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/mascotas/1",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Luna\",\"especie\":\"Canina\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/mascotas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/citas/{id}/estado",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/citas/1/estado?estado=Completada",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Enlace self\",()=>pm.expect(pm.response.json()._links.self.href).to.include(\"/api/citas\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/usuarios/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/usuarios/3",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/productos/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/productos/2",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/mascotas/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/mascotas/2",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/recompensas/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/recompensas/2",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/notificaciones/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/notificaciones/2",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/expedientes/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/expedientes/2",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/csrf",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/csrf",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\",pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/citas/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/citas/2",
+        "header": [
+          {
+            "key": "X-XSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "ana@example.test",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "Demo-2026!",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

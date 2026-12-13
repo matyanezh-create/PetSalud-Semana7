@@ -24,29 +24,13 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        var cookies = CookieCsrfTokenRepository.withHttpOnlyFalse();
         http
                 .csrf(csrf -> csrf
                         .csrfTokenRequestHandler(new org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler())
-                        .csrfTokenRepository(cookies)
+                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 )
-                // Basic puede borrar la cookie al autenticar. Renovarla antes de responder.
-                .addFilterAfter((request, response, chain) -> {
-                    var req = (jakarta.servlet.http.HttpServletRequest) request;
-                    var res = (jakarta.servlet.http.HttpServletResponse) response;
-                    if (req.getRequestURI().startsWith("/swagger-ui") ||
-                            req.getHeader("Authorization") != null) {
-                        if (req.getHeader("Authorization") != null) {
-                            cookies.saveToken(cookies.generateToken(req), req, res);
-                        } else {
-                            cookies.loadDeferredToken(req, res).get();
-                        }
-                    }
-                    chain.doFilter(request, response);
-                }, org.springframework.security.web.session.SessionManagementFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**","/csrf").permitAll()
-                        .requestMatchers("/api/usuarios/registro", "/api/login").permitAll()
+                        .requestMatchers("/api/usuarios/registro", "/api/login", "/api/csrf", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/v3/api-docs.yaml").permitAll()
                         .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
                         .requestMatchers("/api/veterinario/**").hasAnyAuthority("VETERINARIO", "ADMIN")
                         .anyRequest().authenticated()
@@ -71,6 +55,3 @@ public class SecurityConfig {
         return authenticationConfiguration.getAuthenticationManager();
     }
 }
-
-
-

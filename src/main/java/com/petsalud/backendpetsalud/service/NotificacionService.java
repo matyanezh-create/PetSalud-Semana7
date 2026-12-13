@@ -12,4 +12,6 @@ public interface NotificacionService {
     List<Notificacion> listarNotificacionesNoLeidas(Long usuarioId);
     void marcarComoLeida(Long id);
     void eliminarNotificacion(Long id);
+
+    public java.util.List<Notificacion> listarTodos();
 }

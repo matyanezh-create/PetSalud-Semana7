@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 import java.util.List;
 
+@org.springframework.hateoas.server.core.Relation(collectionRelation = "mascotas")
 @Entity
 @Table(name = "mascotas")
 @Data
@@ -17,33 +18,25 @@ import java.util.List;
 @AllArgsConstructor
 public class Mascota {
 
-    @com.fasterxml.jackson.annotation.JsonProperty(access=com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @io.swagger.v3.oas.annotations.media.Schema(example="1")
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
     private Long id;
 
-    @io.swagger.v3.oas.annotations.media.Schema(example="Luna")
     private String nombre;
 
-    @io.swagger.v3.oas.annotations.media.Schema(example="Felina")
     private String especie;
 
-    @io.swagger.v3.oas.annotations.media.Schema(example="Mestiza")
     private String raza;
 
-    @io.swagger.v3.oas.annotations.media.Schema(example="2022-04-15")
     private LocalDate fechaNacimiento;
 
-    @io.swagger.v3.oas.annotations.media.Schema(example="Hembra")
     private String sexo;
 
     // Relaciones
-    @com.fasterxml.jackson.annotation.JsonProperty(access=com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @ManyToOne
     @JoinColumn(name = "usuario_id")
-    @io.swagger.v3.oas.annotations.media.Schema(implementation=UsuarioResumen.class, accessMode=io.swagger.v3.oas.annotations.media.Schema.AccessMode.READ_ONLY)
-    @com.fasterxml.jackson.annotation.JsonIncludeProperties({"id","rol"})
     private Usuario propietario;
 
     @com.fasterxml.jackson.annotation.JsonIgnore
@@ -54,4 +47,3 @@ public class Mascota {
     @OneToMany(mappedBy = "mascota", cascade = CascadeType.ALL)
     private List<ExpedienteMedico> expedientesMedicos;
 }
-

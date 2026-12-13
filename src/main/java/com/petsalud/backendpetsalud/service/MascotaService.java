@@ -11,4 +11,6 @@ public interface MascotaService {
     Mascota actualizarMascota(Long id, Mascota mascotaActualizada);
     void eliminarMascota(Long id);
     List<Mascota> listarMascotasPorPropietario(Long propietarioId);
+
+    public java.util.List<Mascota> listarTodos();
 }

@@ -1,123 +1,335 @@
+(node:3984) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+OAS validado 3.0.1
+Conversión Postman correcta
 newman
 
-PetSalud | Validación del contrato
+PetSalud | Verificación integral
 
-→ Obtener token CSRF
-  GET http://localhost:8089/csrf [200 OK, 503B, 29ms]
-  √  Token CSRF
-
-→ 200 · Registrar una mascota del propietario
-  POST http://localhost:8089/api/mascotas/propietario/1 [200 OK, 632B, 58ms]
+→ GET /api/usuarios/{id}
+  GET http://127.0.0.1:18086/api/usuarios/1 [200 OK, 869B, 68ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ 200 · Consultar una mascota
-  GET http://localhost:8089/api/mascotas/2 [200 OK, 632B, 56ms]
+→ GET /api/productos/{id}
+  GET http://127.0.0.1:18086/api/productos/1 [200 OK, 561B, 58ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ Obtener token CSRF
-  GET http://localhost:8089/csrf [200 OK, 434B, 4ms]
-  √  Token CSRF
-
-→ 200 · Reemplazar los cinco datos de la mascota
-  PUT http://localhost:8089/api/mascotas/2 [200 OK, 636B, 55ms]
+→ GET /api/mascotas/{id}
+  GET http://127.0.0.1:18086/api/mascotas/1 [200 OK, 753B, 55ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ 200 · Listar mascotas del propietario
-  GET http://localhost:8089/api/mascotas/propietario/1 [200 OK, 638B, 55ms]
+→ GET /api/ventas
+  GET http://127.0.0.1:18086/api/ventas [200 OK, 834B, 61ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ Obtener token CSRF
-  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
-  √  Token CSRF
-
-→ 200 · Agendar una cita en estado Agendada
-  POST http://localhost:8089/api/citas?mascotaId=2&veterinarioId=2&fechaHora=2030-05-10T10:00:00&motivo=Control [200 OK, 771B, 57ms]
+→ GET /api/recompensas/usuario/{usuarioId}
+  GET http://127.0.0.1:18086/api/recompensas/usuario/1 [200 OK, 712B, 58ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ 200 · Consultar una cita
-  GET http://localhost:8089/api/citas/2 [200 OK, 771B, 55ms]
+→ GET /api/productos
+  GET http://127.0.0.1:18086/api/productos [200 OK, 657B, 56ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ Obtener token CSRF
-  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
-  √  Token CSRF
-
-→ 200 · Cambiar el estado de una cita
-  PUT http://localhost:8089/api/citas/2/estado?estado=Completada [200 OK, 773B, 56ms]
+→ GET /api/notificaciones/usuario/{usuarioId}
+  GET http://127.0.0.1:18086/api/notificaciones/usuario/1 [200 OK, 753B, 64ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ 200 · Listar citas de una mascota
-  GET http://localhost:8089/api/citas/mascota/2 [200 OK, 775B, 55ms]
+→ GET /api/mascotas/propietario/{propietarioId}
+  GET http://127.0.0.1:18086/api/mascotas/propietario/1 [200 OK, 861B, 58ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ 200 · Consultar la agenda del veterinario
-  GET http://localhost:8089/api/citas/veterinario/2 [200 OK, 775B, 55ms]
+→ GET /api/expedientes
+  GET http://127.0.0.1:18086/api/expedientes [200 OK, 888B, 59ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ 200 · Buscar citas entre fechas inclusivas
-  GET http://localhost:8089/api/citas/entre-fechas?inicio=2030-05-10T00:00:00&fin=2030-05-11T00:00:00 [200 OK, 775B, 56ms]
+→ GET /api/citas
+  GET http://127.0.0.1:18086/api/citas [200 OK, 825B, 56ms]
   √  HTTP 200
-  √  Contenido esperado
+  √  Enlace self
 
-→ Obtener token CSRF
-  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
-  √  Token CSRF
+→ GET /api/ventas/{id}
+  GET http://127.0.0.1:18086/api/ventas/1 [200 OK, 744B, 54ms]
+  √  HTTP 200
+  √  Enlace self
 
-→ 204 · Cancelar y eliminar la cita
-  DELETE http://localhost:8089/api/citas/2 [204 No Content, 434B, 58ms]
+→ GET /api/ventas/usuario/{usuarioId}
+  GET http://127.0.0.1:18086/api/ventas/usuario/1 [200 OK, 844B, 58ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/usuarios
+  GET http://127.0.0.1:18086/api/usuarios [200 OK, 1.5kB, 55ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/recompensas
+  GET http://127.0.0.1:18086/api/recompensas [200 OK, 702B, 54ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/recompensas/{id}
+  GET http://127.0.0.1:18086/api/recompensas/1 [200 OK, 602B, 54ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/productos/stock-bajo
+  GET http://127.0.0.1:18086/api/productos/stock-bajo?cantidad=10 [200 OK, 680B, 54ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/productos/categoria
+  GET http://127.0.0.1:18086/api/productos/categoria?categoria=Higiene [200 OK, 685B, 55ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/notificaciones
+  GET http://127.0.0.1:18086/api/notificaciones [200 OK, 743B, 54ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/notificaciones/{id}
+  GET http://127.0.0.1:18086/api/notificaciones/1 [200 OK, 637B, 55ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/notificaciones/usuario/{usuarioId}/no-leidas
+  GET http://127.0.0.1:18086/api/notificaciones/usuario/1/no-leidas [200 OK, 763B, 56ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/mascotas
+  GET http://127.0.0.1:18086/api/mascotas [200 OK, 847B, 53ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/expedientes/{id}
+  GET http://127.0.0.1:18086/api/expedientes/1 [200 OK, 788B, 55ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/expedientes/mascota/{mascotaId}
+  GET http://127.0.0.1:18086/api/expedientes/mascota/1 [200 OK, 898B, 56ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/citas/{id}
+  GET http://127.0.0.1:18086/api/citas/1 [200 OK, 737B, 52ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/citas/veterinario/{veterinarioId}
+  GET http://127.0.0.1:18086/api/citas/veterinario/2 [200 OK, 839B, 54ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/citas/mascota/{mascotaId}
+  GET http://127.0.0.1:18086/api/citas/mascota/1 [200 OK, 835B, 55ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/citas/entre-fechas
+  GET http://127.0.0.1:18086/api/citas/entre-fechas?inicio=2027-01-01T00%3A00%3A00&fin=2027-12-31T23%3A59%3A59 [200 OK, 897B, 57ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 57ms]
+  √  HTTP 200
+
+→ POST /api/ventas
+  POST http://127.0.0.1:18086/api/ventas?usuarioId=1 [201 Created, 840B, 71ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
+
+→ POST /api/usuarios/registro
+  POST http://127.0.0.1:18086/api/usuarios/registro [201 Created, 961B, 105ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
+
+→ POST /api/recompensas/usuario/{usuarioId}
+  POST http://127.0.0.1:18086/api/recompensas/usuario/1 [201 Created, 698B, 55ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
+
+→ POST /api/productos
+  POST http://127.0.0.1:18086/api/productos [201 Created, 646B, 57ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 54ms]
+  √  HTTP 200
+
+→ POST /api/notificaciones/usuario/{usuarioId}
+  POST http://127.0.0.1:18086/api/notificaciones/usuario/1 [201 Created, 733B, 54ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 53ms]
+  √  HTTP 200
+
+→ POST /api/mascotas/propietario/{propietarioId}
+  POST http://127.0.0.1:18086/api/mascotas/propietario/1 [201 Created, 840B, 57ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
+
+→ POST /api/expedientes
+  POST http://127.0.0.1:18086/api/expedientes?mascotaId=1&veterinarioId=2 [201 Created, 863B, 56ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
+
+→ POST /api/citas
+  POST http://127.0.0.1:18086/api/citas?mascotaId=1&veterinarioId=2&fechaHora=2027-03-12T10%3A30%3A00&motivo=Control [201 Created, 823B, 57ms]
+  √  HTTP 201
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
+
+→ PUT /api/usuarios/{id}
+  PUT http://127.0.0.1:18086/api/usuarios/1 [200 OK, 952B, 54ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 51ms]
+  √  HTTP 200
+
+→ PUT /api/productos/{id}
+  PUT http://127.0.0.1:18086/api/productos/1 [200 OK, 641B, 54ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 51ms]
+  √  HTTP 200
+
+→ PUT /api/notificaciones/{id}/leida
+  PUT http://127.0.0.1:18086/api/notificaciones/1/leida [204 No Content, 365B, 53ms]
   √  HTTP 204
-  √  Sin cuerpo
 
-→ Obtener token CSRF
-  GET http://localhost:8089/csrf [200 OK, 434B, 3ms]
-  √  Token CSRF
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
 
-→ 204 · Eliminar la mascota y sus registros asociados
-  DELETE http://localhost:8089/api/mascotas/2 [204 No Content, 434B, 69ms]
+→ PUT /api/mascotas/{id}
+  PUT http://127.0.0.1:18086/api/mascotas/1 [200 OK, 836B, 55ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 51ms]
+  √  HTTP 200
+
+→ PUT /api/citas/{id}/estado
+  PUT http://127.0.0.1:18086/api/citas/1/estado?estado=Completada [200 OK, 820B, 56ms]
+  √  HTTP 200
+  √  Enlace self
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 53ms]
+  √  HTTP 200
+
+→ DELETE /api/usuarios/{id}
+  DELETE http://127.0.0.1:18086/api/usuarios/3 [204 No Content, 365B, 59ms]
   √  HTTP 204
-  √  Sin cuerpo
 
-→ 404 · Consultar una cita
-  GET http://localhost:8089/api/citas/2 [404 Not Found, 452B, 56ms]
-  √  HTTP 404
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
 
-→ 404 · Consultar una mascota
-  GET http://localhost:8089/api/mascotas/2 [404 Not Found, 452B, 55ms]
-  √  HTTP 404
+→ DELETE /api/productos/{id}
+  DELETE http://127.0.0.1:18086/api/productos/2 [204 No Content, 365B, 53ms]
+  √  HTTP 204
 
-→ 400 · Buscar citas entre fechas inclusivas
-  GET http://localhost:8089/api/citas/entre-fechas?inicio=invalido&fin=2030-05-11T00:00:00 [400 Bad Request, 425B, 58ms]
-  √  HTTP 400
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
 
-→ 401 · Listar mascotas del propietario
-  GET http://localhost:8089/api/mascotas/propietario/1 [401 Unauthorized, 342B, 10ms]
-  √  HTTP 401
+→ DELETE /api/mascotas/{id}
+  DELETE http://127.0.0.1:18086/api/mascotas/2 [204 No Content, 365B, 54ms]
+  √  HTTP 204
 
-┌─────────────────────────┬──────────────────┬──────────────────┐
-│                         │         executed │           failed │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│              iterations │                1 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│                requests │               22 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│            test-scripts │               22 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│      prerequest-scripts │                0 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│              assertions │               34 │                0 │
-├─────────────────────────┴──────────────────┴──────────────────┤
-│ total run duration: 2.7s                                      │
-├───────────────────────────────────────────────────────────────┤
-│ total data received: 2.92kB (approx)                          │
-├───────────────────────────────────────────────────────────────┤
-│ average response time: 41ms [min: 3ms, max: 69ms, s.d.: 23ms] │
-└───────────────────────────────────────────────────────────────┘
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 52ms]
+  √  HTTP 200
+
+→ DELETE /api/recompensas/{id}
+  DELETE http://127.0.0.1:18086/api/recompensas/2 [204 No Content, 365B, 55ms]
+  √  HTTP 204
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 51ms]
+  √  HTTP 200
+
+→ DELETE /api/notificaciones/{id}
+  DELETE http://127.0.0.1:18086/api/notificaciones/2 [204 No Content, 365B, 53ms]
+  √  HTTP 204
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 51ms]
+  √  HTTP 200
+
+→ DELETE /api/expedientes/{id}
+  DELETE http://127.0.0.1:18086/api/expedientes/2 [204 No Content, 365B, 53ms]
+  √  HTTP 204
+
+→ GET /api/csrf
+  GET http://127.0.0.1:18086/api/csrf [200 OK, 451B, 51ms]
+  √  HTTP 200
+
+→ DELETE /api/citas/{id}
+  DELETE http://127.0.0.1:18086/api/citas/2 [204 No Content, 365B, 54ms]
+  √  HTTP 204
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                67 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                67 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               106 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 9.3s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 17.85kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 55ms [min: 51ms, max: 105ms, s.d.: 7ms] │
+└────────────────────────────────────────────────────────────────┘
+{"iterations":{"total":1,"pending":0,"failed":0},"items":{"total":67,"pending":0,"failed":0},"scripts":{"total":67,"pending":0,"failed":0},"prerequests":{"total":67,"pending":0,"failed":0},"requests":{"total":67,"pending":0,"failed":0},"tests":{"total":67,"pending":0,"failed":0},"assertions":{"total":106,"pending":0,"failed":0},"testScripts":{"total":67,"pending":0,"failed":0},"prerequestScripts":{"total":0,"pending":0,"failed":0}}
